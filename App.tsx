@@ -1,45 +1,50 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useEffect, useState } from "react";
+import { SafeAreaView, View, Text, StyleSheet, StatusBar } from "react-native";
+import Seconda from "./seconda";
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
-
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+function SplashScreen({ onFinish }: { onFinish: () => void }) {
+  useEffect(() => {
+    const t = setTimeout(onFinish, 3000);
+    return () => clearTimeout(t);
+  }, [onFinish]);
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <SafeAreaView style={styles.splash}>
+      <StatusBar barStyle="light-content" />
+      <View style={styles.splashCenter}>
+        <Text style={styles.brand}>seconda</Text>
+        <Text style={styles.byline}>Developed by Webuggers</Text>
+      </View>
+    </SafeAreaView>
   );
 }
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+export default function App() {
+  const [ready, setReady] = useState(false);
 
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
+  return ready ? <Seconda /> : <SplashScreen onFinish={() => setReady(true)} />;
 }
 
 const styles = StyleSheet.create({
-  container: {
+  splash: {
     flex: 1,
+    backgroundColor: "#000",
+  },
+  splashCenter: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  brand: {
+    color: "#F6C343",
+    fontSize: 54,
+    fontWeight: "900",
+    letterSpacing: 0.5,
+  },
+  byline: {
+    marginTop: 10,
+    color: "rgba(255,255,255,0.75)",
+    fontSize: 16,
+    fontWeight: "500",
   },
 });
-
-export default App;
